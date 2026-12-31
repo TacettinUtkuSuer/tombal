@@ -1,0 +1,20 @@
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; background: #0a211b; color: #fbf6e9; font: 500 17px/1.4 Rubik, system-ui, sans-serif; display: flex; align-items: center; justify-content: center; }
+main { width: 100%; max-width: 760px; padding: 20px 10px; text-align: center; }
+h1 { font-size: 30px; font-weight: 900; line-height: 1.1; }
+#hint { color: #a9c4b8; margin: 6px 0 18px; }
+#card { display: grid; grid-template-columns: repeat(9, 1fr); grid-gap: 3px; background: #c8203a; padding: 6px; border-radius: 10px; }
+#card > * { height: 58px; border-radius: 4px; border: 0; padding: 0; }
+#card span { background: #a8152c; }
+#card button { background: #fbf6e9; color: #14231e; font: 900 22px/1 Rubik, sans-serif; touch-action: manipulation; }
+#card button[aria-pressed=true] { background: #f4b942; box-shadow: inset 0 0 0 4px #14231e; }
+#status { min-height: 40px; margin: 14px 0 4px; font-size: 26px; font-weight: 900; color: #f4b942; }
+.code b { font-size: 34px; font-weight: 900; letter-spacing: 4px; margin-left: 8px; vertical-align: -4px; }
+main > button, dialog button { margin-top: 18px; min-height: 48px; padding: 0 22px; border: 0; border-radius: 12px; background: #1b4538; color: #fbf6e9; font: 700 17px Rubik, sans-serif; }
+button:focus-visible { outline: 3px solid #f4b942; outline-offset: 2px; }
+dialog { margin: auto; border: 0; border-radius: 16px; background: #123329; color: #fbf6e9; padding: 24px; max-width: 90vw; }
+dialog::backdrop { background: rgba(4, 14, 11, .8); }
+dialog h2 { font-size: 22px; margin-bottom: 8px; }
+dialog form { display: flex; justify-content: flex-end; }
+dialog .danger { background: #c8203a; margin-left: 10px; }
+@media (min-width: 600px) { #card button { font-size: 32px; } #card > * { height: 72px; } }

@@ -1,0 +1,11 @@
+{
+  "name": "Yılbaşı Tombalası",
+  "short_name": "Tombala",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#0a211b",
+  "theme_color": "#0a211b",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
