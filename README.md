@@ -5,6 +5,7 @@ TV ekranı için sunucusuz tombala. Derleme adımı yok: düz HTML, CSS ve JavaS
 - **Modlar:** Manuel, otomatik (3/5/8/10 sn) ve gerçek torba (çıkan taş panodan işaretlenir).
 - **Kart kontrol:** Okunan sayılara dokun ya da dijital kartın kodunu yaz.
 - **Dijital kart:** QR kod `kart.html` sayfasını açar. Kart, 5 karakterlik koddan üretilir; TV aynı koddan aynı kartı kurar.
+- **Telefon kumandası (isteğe bağlı):** TV'deki “Kumanda” QR'ını okutan telefon taş çeker; aynı ağ gerekmez. Komutlar herkese açık MQTT aktarıcılarından (EMQX, HiveMQ) AES-GCM ile şifreli geçer. Taşı hep TV çeker; bağlantı koparsa oyun TV'den sürer. Kumanda açılmadıkça hiçbir yere bağlanılmaz.
 - **Kalıcılık:** Oyun `localStorage` içinde saklanır, sayfa yenilense de sürer. İlk açılıştan sonra internetsiz çalışır.
 
 | Tuş | İşlev |

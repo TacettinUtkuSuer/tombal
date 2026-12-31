@@ -63,6 +63,7 @@ nav svg { width: 3.4rem; height: 3.4rem; fill: none; stroke: currentColor; strok
 .muted .off { display: inline; }
 .muted .on { display: none; }
 .muted #soundBtn { color: var(--gold); }
+#remoteBtn.phone { color: #56d796; }
 
 /* Yerleşim */
 main { position: relative; flex: 1; min-height: 0; display: flex; padding: 0 3rem 2.4rem; }

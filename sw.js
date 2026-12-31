@@ -1,9 +1,9 @@
 /* Çevrimdışı destek. Kod dosyaları önce ağdan (güncel kalsın), ses ve yazı tipleri önce önbellekten.
    Ses veya yazı tipi dosyası değişirse CACHE sürümünü artır. */
 importScripts('js/quips.js');
-var CACHE = 'tombala-v2';
-var FILES = ['./', 'index.html', 'kart.html', 'css/fonts.css', 'css/style.css', 'css/kart.css', 'icon.svg', 'manifest.webmanifest',
-  'js/vendor/qrcode.js', 'js/game.js', 'js/card.js', 'js/quips.js', 'js/audio.js', 'js/fx.js', 'js/app.js', 'js/kart.js'];
+var CACHE = 'tombala-v3';
+var FILES = ['./', 'index.html', 'kart.html', 'kumanda.html', 'css/fonts.css', 'css/style.css', 'css/kart.css', 'css/kumanda.css', 'icon.svg', 'manifest.webmanifest',
+  'js/vendor/qrcode.js', 'js/game.js', 'js/card.js', 'js/quips.js', 'js/audio.js', 'js/fx.js', 'js/app.js', 'js/kart.js', 'js/link.js', 'js/remote.js', 'js/kumanda.js'];
 [500, 700, 900].forEach(function (w) {
   FILES.push('fonts/rubik-latin-' + w + '-normal.woff2', 'fonts/rubik-latin-ext-' + w + '-normal.woff2');
 });

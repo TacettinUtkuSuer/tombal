@@ -26,6 +26,7 @@
   <nav>
     <button id="soundBtn" title="Ses (M)"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16 9l5 6M21 9l-5 6"/></svg><span>Ses</span></button>
     <button id="cardBtn"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/></svg><span>Kart al</span></button>
+    <button id="remoteBtn"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><circle cx="12" cy="9" r="2.2"/><path d="M12 16v.01"/></svg><span>Kumanda</span></button>
     <button id="settingsBtn"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Ayarlar</span></button>
     <button id="fullBtn" title="Tam ekran (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Tam ekran</span></button>
     <button id="newBtn"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.1L5 9M5 4v5h5"/></svg><span>Yeni oyun</span></button>
@@ -115,6 +116,13 @@
   <form method="dialog" class="row"><button autofocus>Kapat</button></form>
 </dialog>
 
+<dialog id="remoteDlg">
+  <h2>Telefonu kumanda yap</h2>
+  <div class="qr" id="remoteQr"></div>
+  <p id="remoteText" role="status"></p>
+  <form method="dialog" class="row"><button id="remoteOff" value="off">Kumandayı kapat</button><button value="ok" class="primary" autofocus>Tamam</button></form>
+</dialog>
+
 <dialog id="settingsDlg">
   <h2>Ayarlar</h2>
   <label><input type="checkbox" data-set="voice"><span>Sayıları sesli oku</span></label>
@@ -131,6 +139,8 @@
 <script src="js/quips.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/fx.js"></script>
+<script src="js/link.js"></script>
+<script src="js/remote.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

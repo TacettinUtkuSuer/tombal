@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Tombala Kumandası</title>
+<meta name="theme-color" content="#0a211b">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/kumanda.css">
+</head>
+<body>
+<p id="status" role="status">TV’ye bağlanıyor…</p>
+<main>
+  <div id="token"><b id="number"></b></div>
+  <p id="words" aria-live="polite"></p>
+  <p id="info"></p>
+</main>
+<div id="buttons">
+  <button id="main" class="primary" disabled>Taş çek</button>
+  <button id="undo" disabled>Son taşı geri al</button>
+  <div class="row">
+    <button data-win="cinko1" class="party" disabled>1. Çinko</button>
+    <button data-win="cinko2" class="party" disabled>2. Çinko</button>
+    <button data-win="tombala" class="party" disabled>Tombala!</button>
+  </div>
+</div>
+<script src="js/game.js"></script>
+<script src="js/link.js"></script>
+<script src="js/kumanda.js"></script>
+</body>
+</html>

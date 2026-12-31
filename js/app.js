@@ -68,6 +68,7 @@
     $('draw').hidden = checking;
     $('check').hidden = !checking;
     drawRing();
+    Remote.changed();
   }
 
   function drawRing() {
@@ -303,6 +304,37 @@
     render();
   }
 
+  /* ---------- Telefon kumandası ---------- */
+  var COMMANDS = {
+    draw: function () { if (state.mode === 'manual') draw(); },
+    run: function () { if (state.mode === 'auto' && !running && !checking) primary(); },
+    pause: function () { if (running) primary(); },
+    undo: undo,
+    cinko1: function () { celebrate('1. Çinko'); },
+    cinko2: function () { celebrate('2. Çinko'); },
+    tombala: function () { celebrate('Tombala!'); }
+  };
+
+  function remoteStatus(r) {
+    $('remoteBtn').className = r.phone ? 'phone' : '';
+    $('remoteBtn').querySelector('span').textContent = r.phone ? 'Bağlı' : 'Kumanda';
+    $('remoteText').textContent = r.phone ? 'Telefon bağlı. Kapansa da oyun buradan sürer.' :
+      r.online ? 'Kodu telefonunla okut. Aynı ağda olman gerekmez.' :
+        'İnternete bağlanılıyor… Bağlanamazsa oyun buradan sürer.';
+    if (r.phone && $('remoteDlg').open) {
+      $('remoteDlg').close();
+      toast('Telefon bağlandı');
+    }
+  }
+
+  function openRemote() {
+    var key = Remote.enable();
+    if (!key) return toast('Bu tarayıcı kumandayı desteklemiyor');
+    drawQr($('remoteQr'), 'kumanda.html#' + key);
+    $('remoteDlg').returnValue = '';
+    $('remoteDlg').showModal();
+  }
+
   /* ---------- Kurulum ---------- */
   for (var n = 1; n <= Game.TOTAL; n++) {
     var b = document.createElement('button');
@@ -313,10 +345,13 @@
   for (var i = 0; i < 40; i++) $('lights').appendChild(document.createElement('i'));
   $('intervals').innerHTML = Game.INTERVALS.map(function (s) { return '<button data-sec="' + s + '">' + s + ' sn</button>'; }).join('');
 
-  var qr = qrcode(0, 'M');
-  qr.addData(new URL('kart.html', location.href).href);
-  qr.make();
-  all('.qr').forEach(function (el) { el.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); });
+  function drawQr(el, page) {
+    var qr = qrcode(0, 'M');
+    qr.addData(new URL(page, location.href).href);
+    qr.make();
+    el.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  }
+  all('.qr:not(#remoteQr)').forEach(function (el) { drawQr(el, 'kart.html'); });
 
   $('board').addEventListener('click', function (e) {
     var c = e.target.closest('button');
@@ -346,6 +381,8 @@
   $('fullBtn').addEventListener('click', function () { fullscreen(!isFull()); });
   $('newBtn').addEventListener('click', newGame);
   $('cardBtn').addEventListener('click', function () { $('cardDlg').showModal(); });
+  $('remoteBtn').addEventListener('click', openRemote);
+  $('remoteDlg').addEventListener('close', function () { if ($('remoteDlg').returnValue === 'off') Remote.disable(); });
   $('settingsBtn').addEventListener('click', function () { $('settingsDlg').showModal(); });
   all('[data-set]').forEach(function (box) {
     box.checked = state[box.dataset.set];
@@ -361,6 +398,7 @@
     $('start').hidden = true;
     if (!isFull()) fullscreen(true);
     keepAwake();
+    Remote.changed();
   });
 
   document.addEventListener('keydown', function (e) {
@@ -387,6 +425,7 @@
 
   document.addEventListener('visibilitychange', function () {
     keepAwake();
+    Remote.wake();
     if (!$('start').hidden) return;
     Sound.unlock(); // uykudan dönüşte ses motoru askıda kalabiliyor
   });
@@ -396,6 +435,19 @@
     $('startInfo').textContent = 'Yarım kalan oyun duruyor: ' + state.drawn.length + ' taş çıktı.';
     $('startBtn').textContent = 'Oyuna devam et';
   }
+  Remote.init({
+    getState: function () {
+      var d = state.drawn;
+      return {
+        count: d.length, last: d[d.length - 1] || 0, prev: d.slice(-6, -1).reverse(), mode: state.mode,
+        running: running, spin: !!spin, checking: checking, ready: $('start').hidden
+      };
+    },
+    onCommand: function (t) {
+      if ($('start').hidden && COMMANDS.hasOwnProperty(t)) COMMANDS[t]();
+    },
+    onStatus: remoteStatus
+  });
   Sound.setMuted(!state.sound);
   fit();
   applyEffects();
