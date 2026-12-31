@@ -1,7 +1,8 @@
-/* Efektler Web Audio ile üretilir. Anons: tarayıcıda Türkçe ses varsa o, yoksa audio/N.mp3 */
+/* Efektler Web Audio ile üretilir. Anons: audio/N.mp3; dosya çalınamazsa tarayıcının Türkçe sesi */
 (function () {
   'use strict';
 
+  var LOUDNESS = 2.6; // efekt kazancı; tepeleri aşağıdaki sınırlayıcı tutar
   var ctx = null, master = null, noiseBuf = null, muted = false;
   var player = null, finish = null;
   var synth = window.speechSynthesis || null;
@@ -13,8 +14,15 @@
       if (AC) {
         ctx = new AC();
         master = ctx.createGain();
-        master.gain.value = muted ? 0 : 1;
-        master.connect(ctx.destination);
+        master.gain.value = muted ? 0 : LOUDNESS;
+        var limiter = ctx.createDynamicsCompressor();
+        limiter.threshold.value = -10;
+        limiter.knee.value = 6;
+        limiter.ratio.value = 20;
+        limiter.attack.value = 0.002;
+        limiter.release.value = 0.15;
+        master.connect(limiter);
+        limiter.connect(ctx.destination);
         noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
         var d = noiseBuf.getChannelData(0);
         for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
@@ -98,39 +106,48 @@
     if (f) f();
   }
 
-  // Anons bitince (ya da kesilince/başarısız olunca) çözülür
-  function say(n, words) {
+  // Sırayla okur: items = [{ file: 'audio/7.mp3', text: 'Yedi!' }, ...]
+  // Anons bitince, kesilince ya da başarısız olunca çözülür
+  function say(items) {
     stopSpeech();
     if (muted) return Promise.resolve();
     return new Promise(function (resolve) {
-      var guard;
+      var guard, i = -1;
       function done() {
         if (finish !== done) return;
         finish = null;
         clearTimeout(guard);
         resolve();
       }
-      function file() {
+      function next() {
         if (finish !== done) return;
+        clearTimeout(guard);
+        var item = items[++i], step = i, failed = false;
+        if (!item) return done();
+        function ended() { if (step === i) next(); }
+        function browserVoice() {
+          if (failed || step !== i || finish !== done) return;
+          failed = true;
+          var voice = turkishVoice();
+          if (!voice) return next();
+          var u = new SpeechSynthesisUtterance(item.text);
+          u.voice = voice;
+          u.lang = voice.lang;
+          u.rate = 0.9;
+          u.onend = u.onerror = ended;
+          say.current = u; // Chrome, referansı tutulmayan konuşmayı yarıda bırakabiliyor
+          synth.speak(u);
+        }
+        guard = setTimeout(ended, 7000); // bazı TV'lerde bitiş olayı hiç gelmiyor
         if (!player) player = new Audio();
-        player.onended = player.onerror = done;
-        player.src = 'audio/' + n + '.mp3';
+        player.onended = ended;
+        player.onerror = browserVoice;
+        player.src = item.file;
         var p = player.play();
-        if (p && p.catch) p.catch(done);
+        if (p && p.catch) p.catch(browserVoice);
       }
       finish = done;
-      guard = setTimeout(done, 5000); // bazı TV'lerde bitiş olayı hiç gelmiyor
-
-      var voice = turkishVoice();
-      if (!voice) return file();
-      var u = new SpeechSynthesisUtterance(words + '!');
-      u.voice = voice;
-      u.lang = voice.lang;
-      u.rate = 0.9;
-      u.onend = done;
-      u.onerror = file;
-      say.current = u; // Chrome, referansı tutulmayan konuşmayı yarıda bırakabiliyor
-      synth.speak(u);
+      next();
     });
   }
 
@@ -138,7 +155,7 @@
     unlock: unlock, rattle: rattle, ding: ding, fanfare: fanfare, say: say, stopSpeech: stopSpeech,
     setMuted: function (m) {
       muted = m;
-      if (master) master.gain.value = m ? 0 : 1;
+      if (master) master.gain.value = m ? 0 : LOUDNESS;
       if (m) stopSpeech();
     }
   };

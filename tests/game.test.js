@@ -78,3 +78,9 @@ test('dolu satır sayısı', () => {
   assert.strictEqual(Card.fullRows(g, row(1)), 1);
   assert.strictEqual(Card.fullRows(g, [...row(0), ...row(1), ...row(2)]), 3);
 });
+
+test('her sayının ve esprinin ses dosyası var', () => {
+  require('../js/quips.js');
+  const names = Array.from({ length: 90 }, (_, i) => String(i + 1)).concat(Object.keys(QUIPS).map((n) => 'espri-' + n));
+  names.forEach((n) => assert.ok(require('node:fs').statSync(`${__dirname}/../audio/${n}.mp3`).size > 1000, n));
+});

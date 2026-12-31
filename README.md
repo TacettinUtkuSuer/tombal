@@ -32,7 +32,15 @@ Settings → Pages → Source: **GitHub Actions**. Ardından `main` dalına her 
 
 ## Sesler
 
-Tarayıcıda Türkçe ses varsa anons onunla yapılır, yoksa `audio/1.mp3` – `audio/90.mp3` çalınır (espeak-ng ile üretildi).
-Kendi sesini kullanmak için aynı adla kaydedip değiştir ve `sw.js` içindeki `CACHE` sürümünü artır.
+Anonslar hazır mp3 dosyalarıdır: `audio/1.mp3` – `audio/90.mp3` ve espriler için `audio/espri-N.mp3`.
+Site çalışırken model veya dış servis kullanmaz. Dosya çalınamazsa tarayıcının Türkçe sesi devreye girer.
+
+Sesler yapay zekâ ile üretildi (Supertonic 3, OpenRAIL-M lisansı). `js/quips.js` içinde bir metni değiştirince sesini yenile:
+
+```bash
+python tools/ses-uret.py espri-7
+```
+
+Kendi sesini kullanmak için aynı adla mp3 koyman yeterli. Her ses değişikliğinde `sw.js` içindeki `CACHE` sürümünü artır.
 
 Yazı tipi: Rubik (OFL, `fonts/LICENSE-Rubik.txt`). QR: qrcode-generator (MIT).

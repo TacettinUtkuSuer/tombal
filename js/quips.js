@@ -1,5 +1,6 @@
-/* Bazı taşlar için kısa notlar. Eklemek için: sayı: 'metin' */
-window.QUIPS = {
+/* Bazı taşlar için kısa notlar: ekranda görünür ve sayıdan sonra okunur.
+   Metin değişirse sesi de yenile: README > Sesler. */
+(typeof globalThis !== 'undefined' ? globalThis : window).QUIPS = {
   1: 'Zirvede yalnızlık zor.',
   4: 'Dört dörtlük taş!',
   5: 'Beş çayı demlendi mi?',

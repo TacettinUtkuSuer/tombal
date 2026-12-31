@@ -1,12 +1,14 @@
 /* Çevrimdışı destek. Kod dosyaları önce ağdan (güncel kalsın), ses ve yazı tipleri önce önbellekten.
    Ses veya yazı tipi dosyası değişirse CACHE sürümünü artır. */
-var CACHE = 'tombala-v1';
+importScripts('js/quips.js');
+var CACHE = 'tombala-v2';
 var FILES = ['./', 'index.html', 'kart.html', 'css/fonts.css', 'css/style.css', 'css/kart.css', 'icon.svg', 'manifest.webmanifest',
   'js/vendor/qrcode.js', 'js/game.js', 'js/card.js', 'js/quips.js', 'js/audio.js', 'js/fx.js', 'js/app.js', 'js/kart.js'];
 [500, 700, 900].forEach(function (w) {
   FILES.push('fonts/rubik-latin-' + w + '-normal.woff2', 'fonts/rubik-latin-ext-' + w + '-normal.woff2');
 });
 for (var n = 1; n <= 90; n++) FILES.push('audio/' + n + '.mp3');
+Object.keys(QUIPS).forEach(function (q) { FILES.push('audio/espri-' + q + '.mp3'); });
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));

@@ -96,7 +96,9 @@
     var id = announcing = ++announceId;
     setTimeout(function () {
       if (announcing !== id) return;
-      Sound.say(n, Game.toWords(n)).then(function () { if (announcing === id) announcing = 0; });
+      var items = [{ file: 'audio/' + n + '.mp3', text: Game.toWords(n) + '!' }];
+      if (state.quips && QUIPS[n]) items.push({ file: 'audio/espri-' + n + '.mp3', text: QUIPS[n] });
+      Sound.say(items).then(function () { if (announcing === id) announcing = 0; });
     }, 450);
   }
 
